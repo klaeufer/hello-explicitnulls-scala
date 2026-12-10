@@ -18,10 +18,15 @@ jobs:
         distribution: 'temurin'
         java-version: '25'
     - uses: sbt/setup-sbt@v1
+
+    - name: Create scoverage directory
+      run: mkdir -p "target/out/jvm/scala-3.9.0/${GITHUB_REPOSITORY##*/}/scoverage-data"
+
     - name: Check code formatting
       run: sbt scalafmtCheckAll
     - name: Compile project
       run: sbt compile
+
     - name: Run tests
       run: sbt --batch "coverage ; test ; coverageReport"
     - uses: codecov/codecov-action@v7
