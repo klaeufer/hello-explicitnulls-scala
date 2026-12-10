@@ -1,5 +1,18 @@
 name := "hello-explicitnulls-scala"
-
 version := "0.1"
+scalaVersion := "3.9.0"
+
+scalacOptions ++= Seq(
+  "-deprecation",
+  "-feature",
+  "-unchecked",
+  "-language:strictEquality",
+  "-Wunused:all",
+  "-Wvalue-discard",
+  "-Wnonunit-statement",
+  "-Yexplicit-nulls",
+  "-Wsafe-init",
+  "-Werror"
+)
 
 libraryDependencies += "org.scalameta" %% "munit" % "1.2.4" % Test
