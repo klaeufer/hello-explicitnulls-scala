@@ -1,11 +1,6 @@
-import org.scalatest.wordspec.AnyWordSpec
+/** Checks the greeting example under explicit nulls. */
+class Test extends munit.FunSuite:
 
-class Test extends AnyWordSpec:
-
-  "An alpha word even" when:
-    "trimmed" should:
-      "have length 5" in:
-        assert(Main.hello.length == 5)
-
-end Test
+  test("An alpha word even when trimmed should have length 5"):
+    assert(Main.hello.length == 5)
 
